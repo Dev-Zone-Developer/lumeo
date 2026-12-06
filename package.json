@@ -48,7 +48,10 @@
     "typescript": "^5"
   },
   "packageManager": "pnpm@12.25.1",
-  "engines": {
-    "node": ">=20.9"
+  // "engines": {
+  //   "node": ">=20.9"
+  // },
+  "optionalDependencies": {
+    "@next/swc-win32-x64-msvc": "^16.5.0"
   }
 }
