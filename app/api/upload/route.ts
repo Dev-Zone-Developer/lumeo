@@ -3,7 +3,7 @@ import { createVideoFromRequest } from "@/lib/services/videoAdmin";
 import { UploadError } from "@/lib/storage/upload";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 3600;
+export const maxDuration = 250;
 
 // NOTE: this route is intentionally NOT covered by proxy.ts, because the proxy layer
 // buffers request bodies. Authentication is enforced here instead.
