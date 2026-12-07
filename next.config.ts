@@ -1,17 +1,20 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Native / Node-only packages must not be bundled. PouchDB (LevelDB) runs only on the server.
-  serverExternalPackages: ["pouchdb-node", "pouchdb-find", "leveldown", "busboy"],
+
+  serverExternalPackages: [
+    "pouchdb-node",
+    "pouchdb-find",
+    "leveldown",
+    "busboy",
+  ],
+
   turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+    ignore: ["./storage/**"],
   },
+
   async headers() {
     return [
       {
@@ -19,8 +22,14 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
         ],
       },
     ];
