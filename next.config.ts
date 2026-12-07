@@ -11,9 +11,7 @@ const nextConfig: NextConfig = {
     "busboy",
   ],
 
-  turbopack: {
-    ignore: ["./storage/**"],
-  },
+
 
   async headers() {
     return [
